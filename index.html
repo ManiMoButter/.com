@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf4e8">
+  <title>ManiMo Butter — Peanut Butter &amp; Coco Jam from Burgos, Ilocos Norte</title>
+  <meta name="claude:search" content="A mobile-first shop page for a small homemade peanut butter and coco jam brand. Visitors pick a product, flavor and jar size, build an order list and send it through Messenger. Warm cream and chocolate-brown look with photo gallery, video slot, FAQ and location.">
+  <meta name="description" content="ManiMo Butter: homemade Creamy and Crunchy peanut butter and Coco Jam from Burgos, Ilocos Norte. No flour, pure peanuts. Order through Messenger.">
+  <meta property="og:title" content="ManiMo Butter — Burgos, Ilocos Norte">
+  <meta property="og:description" content="Homemade peanut butter and coco jam. No flour, pure peanuts. Naimas!">
+  <meta property="og:image" content="images/hero-lineup.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ HEADER ============ -->
+  <header class="top" id="top">
+    <a href="#home" class="logo">Mani<span>Mo</span></a>
+    <div class="top-right">
+      <button class="icon-btn" id="openOrder" aria-label="Open your order">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="badge" id="badge">0</span>
+      </button>
+      <button class="icon-btn" id="openMenu" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9h16M4 15h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="menu" id="menu">
+    <button class="icon-btn menu-close" id="closeMenu" aria-label="Close menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <a href="#shop">Shop</a>
+    <a href="#about">Our Story</a>
+    <a href="#video">Video</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#faq">FAQ</a>
+    <a href="#location">Location</a>
+    <p class="menu-foot">Burgos, Ilocos Norte</p>
+  </nav>
+
+  <main id="home">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <p class="eyebrow fade">Homemade in Burgos, Ilocos Norte</p>
+      <h1 class="fade">Simply peanuts.<br><em>Simply ManiMo.</em></h1>
+      <p class="hero-lead fade">Small-batch peanut butter and coco jam, made by hand. <span class="ilo">Naimas!</span></p>
+      <div class="hero-img fade">
+        <img src="images/hero-lineup.jpg" alt="ManiMo Peanut Butter Creamy and Crunchy jars">
+        <div class="seal"><b>No Flour</b><span>Pure peanuts</span></div>
+      </div>
+      <div class="hero-btns fade">
+        <a href="#shop" class="btn btn-dark">Shop now</a>
+        <a href="#" class="btn btn-ghost js-msg">Message us</a>
+      </div>
+
+      <!-- quick picks -->
+      <div class="picks fade" id="picks"></div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Naimas!</span><span>No flour</span><span>Pure peanuts</span><span>Panotcha-sweetened coco jam</span><span>Pure coconut milk</span><span>Order via Messenger</span>
+        <span>Naimas!</span><span>No flour</span><span>Pure peanuts</span><span>Panotcha-sweetened coco jam</span><span>Pure coconut milk</span><span>Order via Messenger</span>
+      </div>
+    </div>
+
+    <!-- ============ SHOP ============ -->
+    <section class="shop" id="shop">
+      <div class="head reveal">
+        <p class="eyebrow">The collection</p>
+        <h2>Choose your jar</h2>
+      </div>
+
+      <div class="tabs reveal" role="tablist">
+        <button class="tab active" data-product="peanut">Peanut Butter</button>
+        <button class="tab" data-product="coco">Coco Jam</button>
+      </div>
+
+      <article class="pcard reveal">
+        <div class="pimg">
+          <img id="pImg" src="images/creamy-500.jpg" alt="ManiMo Peanut Butter Creamy 500g">
+          <span class="ptag" id="pTag">Peanut Butter</span>
+        </div>
+        <div class="pbody">
+          <div class="ptitle">
+            <h3 id="pName">Creamy</h3>
+            <span class="price" id="pPrice">₱165</span>
+          </div>
+          <p class="tagline" id="pTagline">“Walang sabit, unlike your ex.”</p>
+          <p class="pdesc" id="pDesc"></p>
+
+          <div class="opt" id="variantOpt">
+            <span class="lbl">Flavor</span>
+            <div class="seg" id="variantSeg"></div>
+          </div>
+          <div class="opt">
+            <span class="lbl">Size</span>
+            <div class="sizes" id="sizeBtns"></div>
+          </div>
+
+          <div class="buy">
+            <div class="qty">
+              <button id="qMinus" aria-label="Less">−</button>
+              <span id="qVal">1</span>
+              <button id="qPlus" aria-label="More">+</button>
+            </div>
+            <button class="btn btn-dark grow" id="addBtn">Add to order</button>
+          </div>
+          <button class="btn btn-msg block" id="buyNow">Buy now via Messenger</button>
+        </div>
+      </article>
+
+      <div class="prices reveal">
+        <h4>Price list</h4>
+        <div class="prow"><span>Peanut Butter Creamy · 500g</span><b>₱165</b></div>
+        <div class="prow"><span>Peanut Butter Creamy · 250g</span><b>₱85</b></div>
+        <div class="prow"><span>Peanut Butter Crunchy · 500g</span><b>₱180</b></div>
+        <div class="prow"><span>Peanut Butter Crunchy · 250g</span><b>₱95</b></div>
+        <div class="prow"><span>Coco Jam · 250g</span><b>₱160</b></div>
+        <div class="prow"><span>Coco Jam · 4oz</span><b>₱75</b></div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="about" id="about">
+      <div class="head reveal">
+        <p class="eyebrow">Our story</p>
+        <h2>A family recipe,<br><em>lovingly shared.</em></h2>
+      </div>
+      <blockquote class="about-quote reveal">
+        ManiMo began as a recipe from our mom and dad. Today, we prepare it with the same care and share it with you, from Burgos, Ilocos Norte.
+      </blockquote>
+
+      <div class="about-card reveal">
+        <img src="images/gallery-creamy-pair.jpg" alt="ManiMo Peanut Butter" loading="lazy">
+        <div>
+          <p class="eyebrow">The peanut butter</p>
+          <h3>Nothing but peanuts</h3>
+          <ul class="facts">
+            <li>No flour</li>
+            <li>No fillers</li>
+            <li>Pure peanuts, in every jar</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="about-card reveal">
+        <img src="images/gallery-coco-pyramid.jpg" alt="ManiMo Coco Jam" loading="lazy">
+        <div>
+          <p class="eyebrow">The coco jam</p>
+          <h3>Slow, rich, golden</h3>
+          <ul class="facts">
+            <li>Sweetened with natural <i>panotcha</i>, also known as <i>tagapulot</i></li>
+            <li>Made with pure coconut milk</li>
+          </ul>
+          <p>Thick and caramel-sweet. Beautiful on pandesal, toast and kakanin.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VIDEO ============ -->
+    <section class="video" id="video">
+      <div class="head reveal">
+        <p class="eyebrow">Behind the jar</p>
+        <h2>See how it's made</h2>
+      </div>
+      <div class="vframe reveal">
+        <!-- ======================================================
+             ADD YOUR VIDEO HERE:
+             1. Put your clip in the "videos" folder as manimo.mp4
+             2. Delete the <div class="vph"> ... </div> block below
+             3. Remove the comment marks around the <video> tag
+             ====================================================== -->
+        <!--
+        <video src="videos/manimo.mp4" poster="images/gallery-coco-pyramid.jpg" controls playsinline preload="metadata"></video>
+        -->
+        <div class="vph">
+          <div class="play">▶</div>
+          <p>Your video goes here<br><small>landscape · about 19 seconds</small></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GALLERY ============ -->
+    <section class="gallery" id="gallery">
+      <div class="head reveal">
+        <p class="eyebrow">Gallery</p>
+        <h2>Spread the love</h2>
+        <p class="sub">Swipe to see more. Tap a photo to view it full screen.</p>
+      </div>
+      <div class="rail" id="rail"></div>
+      <div class="dots" id="dots"></div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="faq" id="faq">
+      <div class="head reveal">
+        <p class="eyebrow">Questions</p>
+        <h2>Frequently asked</h2>
+      </div>
+      <div class="faq-list reveal" id="faqList"></div>
+    </section>
+
+    <!-- ============ LOCATION ============ -->
+    <section class="loc" id="location">
+      <div class="head reveal">
+        <p class="eyebrow">Find us</p>
+        <h2>Burgos,<br><em>Ilocos Norte</em></h2>
+      </div>
+      <p class="loc-text reveal">Every jar of ManiMo is made here. Please message us before dropping by so we can have your order ready.</p>
+      <div class="loc-btns reveal">
+        <a class="btn btn-light js-msg" href="#">Message us</a>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <div class="logo">Mani<span>Mo</span></div>
+      <p>Homemade peanut butter &amp; coco jam<br>Burgos, Ilocos Norte</p>
+      <p class="thanks"><em>Agyamanak!</em><br><small>Thank you for supporting local.</small></p>
+      <p class="copy">© <span id="year"></span> ManiMo Butter</p>
+    </footer>
+  </main>
+
+  <!-- ============ STICKY BOTTOM BAR ============ -->
+  <div class="bar" id="bar">
+    <div class="bar-info"><span id="barCount">0 items</span><b id="barTotal">₱0</b></div>
+    <button class="btn btn-light" id="barOpen">View order</button>
+  </div>
+  <a href="#" class="fab js-msg" id="fab" aria-label="Message us on Messenger">
+    <svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.44 3.14 7.17v3.13l2.97-1.63c.8.22 1.98.33 2.89.33 5.64 0 10-4.13 10-9.7S17.64 2 12 2zm1.04 13.06-2.55-2.72-4.97 2.72 5.47-5.81 2.61 2.72 4.91-2.72-5.47 5.81z"/></svg>
+  </a>
+
+  <!-- ============ ORDER SHEET ============ -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="sheet" id="sheet" aria-label="Your order">
+    <div class="grab"></div>
+    <div class="sheet-head">
+      <h3>Your order</h3>
+      <button class="icon-btn" id="closeOrder" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body">
+      <div id="items"></div>
+      <div class="form" id="form">
+        <label for="fName">Your name</label>
+        <input id="fName" type="text" autocomplete="name" placeholder="Juan Dela Cruz">
+        <label for="fNote">Notes (optional)</label>
+        <textarea id="fNote" placeholder="e.g. pick-up on Saturday, preferred time"></textarea>
+      </div>
+    </div>
+    <div class="sheet-foot" id="sheetFoot">
+      <div class="total"><span>Total</span><b id="total">₱0</b></div>
+      <button class="btn btn-msg block" id="send">
+        <svg width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.44 3.14 7.17v3.13l2.97-1.63c.8.22 1.98.33 2.89.33 5.64 0 10-4.13 10-9.7S17.64 2 12 2zm1.04 13.06-2.55-2.72-4.97 2.72 5.47-5.81 2.61 2.72 4.91-2.72-5.47 5.81z"/></svg>
+        Send order via Messenger
+      </button>
+      <p class="note">Your order will be copied. Just paste it in the chat and send. No online payment needed; we'll confirm everything in Messenger.</p>
+    </div>
+  </aside>
+
+  <!-- ============ THANK-YOU ============ -->
+  <div class="modal" id="thanks">
+    <div class="modal-card">
+      <h3>Agyamanak!</h3>
+      <p class="mt">Thank you for ordering.</p>
+      <p>Your order has been copied. In Messenger, if the message box is empty, just tap <b>Paste</b> and send. We'll reply to confirm your order.</p>
+      <a class="btn btn-msg block js-msg" id="reopen" href="#">Open Messenger</a>
+      <button class="btn btn-ghost block" id="recopy">Copy order again</button>
+      <button class="btn block" id="done">Done</button>
+    </div>
+  </div>
+
+  <!-- ============ LIGHTBOX ============ -->
+  <div class="lightbox" id="lightbox">
+    <button class="lb-close" id="lbClose" aria-label="Close">×</button>
+    <img id="lbImg" alt="">
+    <div class="lb-nav">
+      <button id="lbPrev" aria-label="Previous">‹</button>
+      <span id="lbCount"></span>
+      <button id="lbNext" aria-label="Next">›</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
