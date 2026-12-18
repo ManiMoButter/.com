@@ -4,7 +4,7 @@
 
 // Your Facebook Page username. If your page link is
 // https://m.me/manimobutter  →  put "manimobutter"
-const MESSENGER_USERNAME = "YOUR_PAGE_USERNAME";
+const MESSENGER_USERNAME = "61596295187229";
 
 // Products, prices and the photo for each size
 const PRODUCTS = {
