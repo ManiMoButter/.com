@@ -53,7 +53,7 @@
       <h1 class="fade">Simply peanuts.<br><em>Simply ManiMo.</em></h1>
       <p class="hero-lead fade">Small-batch peanut butter and coco jam, made by hand. <span class="ilo">Naimas!</span></p>
       <div class="hero-img fade">
-        <video src="lv_0_20261216103639.mp4" poster="images/hero-lineup.jpg" autoplay muted loop playsinline controls preload="auto"></video>
+        <img src="images/hero-lineup.jpg" alt="ManiMo Peanut Butter Creamy and Crunchy jars">
         <div class="seal"><b>No Flour</b><span>Pure peanuts</span></div>
       </div>
       <div class="hero-btns fade">
@@ -179,7 +179,7 @@
              2. Delete the <div class="vph"> ... </div> block below
              3. Remove the comment marks around the <video> tag
              ====================================================== -->
-        <img src="images/hero-lineup.jpg" alt="ManiMo Peanut Butter Creamy and Crunchy jars" loading="lazy">
+        <video id="vid" src="lv_0_20261216103639.mp4" poster="images/gallery-coco-pyramid.jpg" muted loop playsinline controls preload="metadata"></video>
       </div>
     </section>
 
@@ -288,5 +288,19 @@
 </div>
 
 <script src="script.js"></script>
+<script>
+  // Auto-play the video (muted) when it scrolls into view, pause when it leaves
+  (function () {
+    var v = document.getElementById("vid");
+    if (!v || !("IntersectionObserver" in window)) return;
+    v.muted = true;
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        else { v.pause(); }
+      });
+    }, { threshold: 0.5 }).observe(v);
+  })();
+</script>
 </body>
 </html>
